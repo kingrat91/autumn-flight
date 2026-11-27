@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Autumn Flight</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +11,7 @@
   --cream: #FFF5E6;
   --accent: #C2401C;
   --accent-hi: #DE5A2A;
-  --panel: #FFF5E6;
+  --panel: rgba(255, 245, 230, 0.94);
   --font-display: 'Chelsea Market', 'Comic Sans MS', cursive;
   --font-ui: 'Roboto', system-ui, sans-serif;
   color-scheme: dark;
@@ -38,37 +37,28 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
 }
 .card {
   position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
-  width: calc(var(--u) * 340); box-sizing: border-box; padding: calc(var(--u) * 26) calc(var(--u) * 24);
+  width: calc(var(--u) * 300); box-sizing: border-box; padding: calc(var(--u) * 26) calc(var(--u) * 24);
   background: var(--panel); color: var(--ink); border-radius: calc(var(--u) * 20);
   box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 30) rgba(74, 36, 16, 0.28);
   display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 12);
   text-align: center; pointer-events: auto;
 }
-.card h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: calc(var(--u) * 32); line-height: 1.05; color: var(--accent); white-space: nowrap; }
+.card h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: calc(var(--u) * 38); line-height: 1.05; color: var(--accent); text-wrap: balance; }
 .card p { margin: 0; font-size: calc(var(--u) * 15); line-height: 1.4; color: #7A4A2C; }
-.stats { align-self: stretch; display: flex; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 8); }
-.stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); padding: calc(var(--u) * 16) 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 14); background: rgba(194, 64, 28, 0.08); }
+.stats { display: flex; gap: calc(var(--u) * 28); }
+.stat { display: flex; flex-direction: column; gap: calc(var(--u) * 2); }
 .stat span { font-size: calc(var(--u) * 12); letter-spacing: 0.08em; text-transform: uppercase; color: #9A6A48; }
 .stat b { font-family: var(--font-display); font-weight: 400; font-size: calc(var(--u) * 40); color: var(--ink); font-variant-numeric: tabular-nums; }
 .btn {
   font: 700 calc(var(--u) * 17) var(--font-ui); color: #fff; letter-spacing: 0.02em;
   background: linear-gradient(180deg, var(--accent-hi), var(--accent)); border: 0;
-  border-radius: 999px; padding: calc(var(--u) * 9) calc(var(--u) * 72); min-height: 40px; cursor: pointer;
+  border-radius: 999px; padding: calc(var(--u) * 13) calc(var(--u) * 34); min-height: 44px; cursor: pointer;
+  box-shadow: 0 calc(var(--u) * 4) 0 #7D1D0E;
 }
-.btn:active { transform: scale(0.98); }
+.btn:active { transform: translateY(calc(var(--u) * 2)); box-shadow: 0 calc(var(--u) * 2) 0 #7D1D0E; }
 .btn:focus-visible, .chip:focus-visible, .icon:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .btn[disabled] { opacity: 0.55; }
-.actions { align-self: stretch; display: flex; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 10); }
-.actions .btn { flex: 1; padding-left: 0; padding-right: 0; }
-.btn.ghost { color: var(--accent); background: #FFF5E6; box-shadow: inset 0 0 0 2px var(--accent); }
-.btn.ghost:active { box-shadow: inset 0 0 0 2px var(--accent); }
-.btn.ghost:hover { background: #FBE6D6; }
-.solo #exitBtn { display: none; }
-#overCard { padding-bottom: calc(var(--u) * 16); }
-.card [hidden] { display: none !important; }
-.stat { position: relative; }
-.new { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font: 700 calc(var(--u) * 11) var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--accent); padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: 999px; box-shadow: 0 2px 6px rgba(125, 29, 14, 0.25); }
-.new[hidden] { display: none; }
+.new { font-family: var(--font-display); font-size: calc(var(--u) * 16); color: var(--accent); }
 .icon {
   position: absolute; top: calc(var(--u) * 16); right: calc(var(--u) * 16);
   width: 44px; height: 44px; border-radius: 50%; border: 0; pointer-events: auto; cursor: pointer;
@@ -94,25 +84,34 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
 .pscore { font-family: var(--font-display); font-size: calc(var(--u) * 20); color: var(--ink); font-variant-numeric: tabular-nums; }
 .rank { font: 500 calc(var(--u) * 14) var(--font-ui); color: var(--accent); }
 .note { font-size: calc(var(--u) * 12.5) !important; color: #9A6A48 !important; }
-.namebox { align-self: stretch; display: flex; flex-direction: column; gap: calc(var(--u) * 8); text-align: center; margin-top: calc(var(--u) * 4); }
-.namebox label { font: 500 calc(var(--u) * 13) var(--font-ui); color: #9A6A48; }
-.namerow { display: flex; gap: 4px; padding: 4px; background: #fff; border: 2px solid #E2C3A3; border-radius: calc(var(--u) * 14); transition: border-color .2s; }
-.namerow:focus-within { border-color: var(--accent); }
+.namebox { align-self: stretch; display: flex; flex-direction: column; gap: calc(var(--u) * 6); text-align: left; }
+.namebox label { font: 500 calc(var(--u) * 13) var(--font-ui); color: #7A4A2C; }
+.namerow { display: flex; gap: calc(var(--u) * 8); }
 .namerow input {
-  flex: 1; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 0 calc(var(--u) * 10);
-  font: 16px var(--font-ui); color: var(--ink); background: transparent; border: 0; border-radius: calc(var(--u) * 10);
+  flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 calc(var(--u) * 12);
+  font: 16px var(--font-ui); color: var(--ink); background: #fff; border: 2px solid #E2C3A3; border-radius: calc(var(--u) * 12);
 }
-.namerow input:focus-visible { outline: none; }
-.namerow input::placeholder { color: #B89474; }
-.save { font: 700 14px var(--font-ui); color: #fff; background: var(--ink); border: 0; border-radius: calc(var(--u) * 10); padding: 0 calc(var(--u) * 16); min-height: 40px; cursor: pointer; transition: background .2s; }
-.save:hover { background: var(--accent); }
-.save:focus-visible, .link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.who { margin-top: calc(var(--u) * -4); font: 400 calc(var(--u) * 14) var(--font-ui); color: #7A4A2C; }
+.namerow input:focus-visible { outline: none; border-color: var(--accent); }
+.save { font: 700 15px var(--font-ui); color: #fff; background: var(--ink); border: 0; border-radius: calc(var(--u) * 12); padding: 0 calc(var(--u) * 16); min-height: 44px; cursor: pointer; }
+.save:focus-visible, .link:focus-visible, .namerow input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.who { font: 400 calc(var(--u) * 14) var(--font-ui); color: #7A4A2C; }
 .link { font: 500 calc(var(--u) * 14) var(--font-ui); color: var(--accent); background: none; border: 0; padding: 6px 4px; min-height: 32px; text-decoration: underline; cursor: pointer; }
 .err { font: 400 calc(var(--u) * 13) var(--font-ui); color: #A3270F; }
+.stagemsg {
+  position: absolute; left: 0; right: 0; top: 17%; text-align: center; opacity: 0; transform: translateY(6px);
+  font-family: var(--font-display); font-size: calc(var(--u) * 22); color: #fff;
+  -webkit-text-stroke: calc(var(--u) * 1.5) var(--ink); paint-order: stroke fill; transition: opacity .6s ease, transform .6s ease;
+}
+.stagemsg.show { opacity: 1; transform: none; }
 .tap { font-family: var(--font-display); font-size: calc(var(--u) * 20); color: #fff; -webkit-text-stroke: calc(var(--u) * 1.5) var(--ink); paint-order: stroke fill; position: absolute; left: 0; right: 0; top: 60%; text-align: center; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .tap { animation: none; } }
+.actions { align-self: stretch; display: flex; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * 10); }
+.actions .btn { flex: 1; padding-left: 0; padding-right: 0; }
+.btn.ghost { color: var(--accent); background: #FFF5E6; box-shadow: inset 0 0 0 2px var(--accent); }
+.btn.ghost:active { box-shadow: inset 0 0 0 2px var(--accent); }
+.btn.ghost:hover { background: #FBE6D6; }
+.solo #exitBtn { display: none; }
 </style>
 
 <div id="wrap">
@@ -120,6 +119,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     <canvas id="cv" aria-label="Autumn Flight game. Tap, click or press Space to flap."></canvas>
     <div class="hud">
       <div class="score" id="score" hidden>0</div>
+      <div class="stagemsg" id="stageMsg" aria-live="polite"></div>
 
       <div class="card" id="startCard">
         <h1>Autumn Flight</h1>
@@ -127,31 +127,32 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
         <button class="btn" id="playBtn" type="button">Play</button>
         <p id="bestLine" hidden></p>
         <div class="podium" id="podiumStart" hidden></div>
-        <p class="note" id="noteStart" style="display:none"></p>
+        <p class="note" id="noteStart">Competition: Monday 30 November, 8:00–15:00. Highest score wins.</p>
       </div>
       <div class="tap" id="tapHint" hidden>Tap to start</div>
 
       <div class="card" id="overCard" hidden>
         <h1>Game over</h1>
         <div class="stats">
-          <div class="stat"><span>Score</span><b id="finalScore">0</b><div class="new" id="newBest" hidden>New best!</div></div>
+          <div class="stat"><span>Score</span><b id="finalScore">0</b></div>
           <div class="stat"><span>Best</span><b id="bestScore">0</b></div>
         </div>
+        <div class="new" id="newBest" hidden>New best!</div>
         <form class="namebox" id="nameForm" hidden>
-          <label for="nameInput">Add your name to the leaderboard</label>
+          <label for="nameInput">Your name for the leaderboard</label>
           <div class="namerow">
-            <input id="nameInput" type="text" maxlength="28" autocomplete="name" enterkeyhint="done" placeholder="Your full name">
-            <button class="save" type="submit">Save</button>
+            <input id="nameInput" type="text" maxlength="28" autocomplete="name" enterkeyhint="done" placeholder="First and last name">
+            <button class="save" type="button" id="saveName">Save</button>
           </div>
           <span class="err" id="nameErr" hidden>Type at least 2 letters.</span>
         </form>
+        <div class="who" id="whoLine" hidden>Playing as <b id="whoName"></b> <button class="link" id="changeName" type="button">Not you? Change name</button></div>
         <div class="podium" id="podiumOver" hidden></div>
         <div class="rank" id="rankLine" hidden></div>
         <div class="actions">
           <button class="btn ghost" id="exitBtn" type="button">Exit game</button>
           <button class="btn" id="againBtn" type="button">Play again</button>
         </div>
-        <div class="who" id="whoLine" hidden>Playing as <b id="whoName"></b> <button class="link" id="changeName" type="button">Not you? Change name</button></div>
       </div>
 
       <button class="icon" id="muteBtn" type="button" aria-label="Mute sound">
@@ -160,7 +161,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
       </button>
 
       <div class="test" id="testBar" style="display:none">
-        <span class="tag">Test build · placeholder bird</span>
+        <span class="tag" id="testTag">Test build · placeholder bird</span>
         <button class="chip" id="pipeBtn" type="button">Posts: Warm brown</button>
       </div>
     </div>
@@ -261,24 +262,81 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   // ---- game state ----
   let state = 'ready'; // ready | play | dead
   let bird, pipes, score, dist, speed, nextGap, deadAt, scroll = 0, flapT = 0, runT = 0;
+  let spawned = 0, skyPos = 0, shownStage = 0; // posts sent this run, current sky (0 = day … 4 = deep night), last stage announced
   function reset() {
     bird = { y: 380, v: 0 }; runT = 0;
-    pipes = []; score = 0; dist = 0; speed = 150; nextGap = 340;
+    pipes = []; score = 0; dist = 0; speed = 150; nextGap = 340; spawned = 0; skyPos = 0; shownStage = 0;
     $('score').textContent = '0';
   }
   reset();
 
+  // Difficulty steps every 20 points. Each step eases in over the first EASE points of its stage.
+  // jump = how far a gap may sit from the previous one; drift = how far a post slides up and down; every = which posts drift.
+  // A post always takes just over a second to arrive (spacing / speed > 1.05 s), which the sheet's cheat check relies on.
+  const STAGES = [
+    { at: 0,   speed: 150, gap: 200, spacing: 240, jump: 230, drift: 0,  every: 0 },
+    { at: 20,  speed: 172, gap: 180, spacing: 235, jump: 230, drift: 0,  every: 0 },
+    { at: 40,  speed: 195, gap: 160, spacing: 230, jump: 230, drift: 0,  every: 0 },
+    { at: 60,  speed: 200, gap: 152, spacing: 225, jump: 260, drift: 0,  every: 0 },
+    { at: 80,  speed: 205, gap: 146, spacing: 225, jump: 260, drift: 30, every: 3 },
+    { at: 100, speed: 210, gap: 140, spacing: 225, jump: 260, drift: 45, every: 1 },
+  ];
+  const EASE = 4;
+
+  // Sky (option B "Rose evening"): day, golden afternoon, sunset, night, deep night.
+  // over = colour laid over the scenery (bushes, hills, ground, clouds); posts and bird keep their own colours.
+  const SKY = [
+    { stops: ['#F8C689', '#FBD69C', '#FEE5AF'], over: null, clouds: 1, stars: 0, moon: 0, ground: '#D9873A' },
+    { stops: ['#F5AF73', '#FAC88E', '#FFE0A8'], over: ['#E8892E', 0.08], clouds: 0.95, stars: 0, moon: 0 },
+    { stops: ['#A9506F', '#EE8A69', '#FFD08A'], over: ['#8E3558', 0.26], clouds: 0.75, stars: 0, moon: 0 },
+    { stops: ['#0E1A34', '#1C2B4D', '#2B3C66'], over: ['#101C3A', 0.6], clouds: 0.22, stars: 1, moon: 1 },
+    { stops: ['#08101F', '#121D38', '#1E2B50'], over: ['#0C1530', 0.66], clouds: 0.18, stars: 1, moon: 1 },
+  ];
+  const SKY_OF = [0, 0, 1, 2, 3, 4];   // which sky each difficulty stage uses
+  const SKY_FADE = 5;                  // seconds for the sky to change from one look to the next
+  const STAGE_MSG = ['', 'Picking up speed', 'Golden hour', 'Sunset', 'Night falls · posts start moving', 'Deep night'];
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const lerpC = (a, b, f) => { const p = hex(a), q = hex(b); return 'rgb(' + p.map((v, i) => Math.round(v + (q[i] - v) * f)).join(',') + ')'; };
+  SKY.forEach((s) => { const g = hex('#D9873A'); s.ground = s.over ? g.map((v, i) => v + (hex(s.over[0])[i] - v) * s.over[1]) : g; });
+  const tintCache = {};
+  function tinted(k, si) {
+    const im = imgs[k]; if (!im.complete || !im.naturalWidth) return null;
+    const s = SKY[si]; if (!s.over) return im;
+    const key = k + si; if (tintCache[key]) return tintCache[key];
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-atop'; x.globalAlpha = s.over[1]; x.fillStyle = s.over[0]; x.fillRect(0, 0, c.width, c.height);
+    return (tintCache[key] = c);
+  }
+  const STARS = (() => { let z = 11; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; const o = [];
+    for (let i = 0; i < 80; i++) o.push({ x: r(), y: r() * 470, s: r() < 0.15 ? 2 : 1.2, a: 0.35 + r() * 0.6, tw: 1.5 + r() * 2.5, ph: r() * 6.3 });
+    return o; })();
+  let msgTimer = 0;
+  function announce(text) {
+    if (!text) return; const el = $('stageMsg');
+    el.textContent = text; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    clearTimeout(msgTimer); msgTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+  function stageIndex(s) { let i = 0; while (i < STAGES.length - 1 && s >= STAGES[i + 1].at) i++; return i; }
   function difficulty() {
-    const k = Math.min(score / 40, 1);
-    return { speed: 150 + 45 * k, gap: 200 - 40 * k, spacing: 240 - 20 * k };
+    const i = stageIndex(score), cur = STAGES[i], prev = STAGES[Math.max(0, i - 1)];
+    const k = i === 0 ? 1 : Math.min(1, (score - cur.at + 1) / EASE);
+    const mix = (key) => prev[key] + (cur[key] - prev[key]) * k;
+    return { speed: mix('speed'), gap: mix('gap'), spacing: mix('spacing'), jump: mix('jump'), drift: mix('drift'), every: cur.every };
   }
   function spawn(x) {
     const d = difficulty();
-    const minC = 110 + d.gap / 2, maxC = FLOOR - 40 - d.gap / 2;
-    const prev = pipes.length ? pipes[pipes.length - 1].c : 420;
+    spawned++;
+    const amp = d.every && spawned % d.every === 0 ? d.drift : 0;
+    // keep the whole drift range on screen, and a drifting gap a little closer to the last one so it stays reachable
+    const minC = 110 + d.gap / 2 + amp, maxC = FLOOR - 40 - d.gap / 2 - amp;
+    const prev = pipes.length ? pipes[pipes.length - 1].base : 420;
+    const reach = d.jump - amp;
     let c = minC + Math.random() * (maxC - minC);
-    c = Math.max(prev - 230, Math.min(prev + 230, c)); // keep every gap reachable from the last one
-    pipes.push({ x, c, gap: d.gap, passed: false });
+    c = Math.max(prev - reach, Math.min(prev + reach, c));
+    c = Math.max(minC, Math.min(maxC, c));
+    pipes.push({ x, c, base: c, gap: d.gap, passed: false, amp, t: 0,
+      period: 2.6 + Math.random() * 1.2, phase: Math.random() * Math.PI * 2 });
   }
 
   function flap() {
@@ -287,8 +345,13 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     if (state !== 'play') return;
     bird.v = -460; flapT = 0.18; sfx.flap();
   }
+  // TEST ONLY: opening the game with #from80 (or #from20, #from40, #from60, #from100) starts each run at that score,
+  // to preview later stages. Those runs never count as a best and are never sent. Remove before export.
+  const TEST_START = Number((/^#from(\d+)$/.exec(location.hash) || [])[1] || 0);
+  let testRun = false;
   function startRun() {
-    reset(); state = 'play';
+    reset(); state = 'play'; testRun = TEST_START > 0;
+    if (testRun) { score = TEST_START; $('score').textContent = score; shownStage = stageIndex(score); skyPos = SKY_OF[shownStage]; }
     $('startCard').hidden = true; $('overCard').hidden = true; $('tapHint').hidden = true;
     $('testBar').hidden = true; $('score').hidden = false;
     bird.v = -460; flapT = 0.18; sfx.flap();
@@ -296,7 +359,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   function die() {
     if (state !== 'play') return;
     state = 'dead'; deadAt = performance.now(); sfx.hit();
-    const isNew = score > best;
+    const isNew = !testRun && score > best;
     if (isNew) { best = score; bestSec = runT; store.set('best', best); store.set('bestSec', bestSec); if (playerName) submit(); }
     $('finalScore').textContent = score; $('bestScore').textContent = best;
     $('newBest').hidden = !isNew;
@@ -317,7 +380,13 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     if (bird.y < -40) { bird.y = -40; bird.v = 0; }
     flapT = Math.max(0, flapT - dt);
     const dx = speed * dt; scroll += dx; dist += dx;
-    for (const p of pipes) p.x -= dx;
+    for (const p of pipes) {
+      p.x -= dx; p.t += dt;
+      if (p.amp) p.c = p.base + p.amp * Math.sin(p.phase + (p.t * Math.PI * 2) / p.period);
+    }
+    const si = stageIndex(score);
+    if (si > shownStage) { shownStage = si; announce(STAGE_MSG[si]); }
+    skyPos = Math.min(SKY_OF[si], skyPos + dt / SKY_FADE);
     while (pipes.length && pipes[0].x < -PIPE_W - 10) pipes.shift();
     const lastX = pipes.length ? pipes[pipes.length - 1].x : -Infinity;
     if (!pipes.length) { if (dist >= nextGap - W) spawn(W + 20); }
@@ -342,7 +411,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
 
   // ---- drawing ----
   function strip(img, y, off) {
-    if (!img.complete || !img.naturalWidth) return;
+    if (!img || !img.width) return;
     const period = STRIP * 2;
     let x = -((off % period) + period) % period;
     for (; x < W; x += period) {
@@ -377,22 +446,53 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   }
   function draw() {
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F8C689'); g.addColorStop(1, '#FEE5AF');
+    // the sky blends between two neighbouring looks while it changes
+    const a = Math.floor(skyPos), b = Math.min(SKY.length - 1, a + 1), f = skyPos - a;
+    const A = SKY[a], B = SKY[b], mixN = (k) => A[k] + (B[k] - A[k]) * f;
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    A.stops.forEach((c, i) => g.addColorStop(i / (A.stops.length - 1), lerpC(c, B.stops[i], f)));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const night = mixN('stars'), now = performance.now() / 1000;
+    if (night > 0.01) {
+      ctx.fillStyle = '#FFF6E0';
+      for (const s of STARS) { ctx.globalAlpha = night * s.a * (0.75 + 0.25 * Math.sin(now * s.tw + s.ph)); ctx.beginPath(); ctx.arc(s.x * W, s.y, s.s, 0, Math.PI * 2); ctx.fill(); }
+      const mx = W - 90, my = 140;
+      ctx.globalAlpha = night * mixN('moon');
+      const mg = ctx.createRadialGradient(mx, my, 10, mx, my, 90); mg.addColorStop(0, 'rgba(242,240,230,0.35)'); mg.addColorStop(1, 'rgba(242,240,230,0)');
+      ctx.fillStyle = mg; ctx.fillRect(mx - 100, my - 100, 200, 200);
+      ctx.fillStyle = '#F2F0E6'; ctx.beginPath(); ctx.arc(mx, my, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    const looks = f > 0.001 ? [[a, 1 - f], [b, f]] : [[a, 1]];
     for (const c of CLOUDS) {
-      const im = imgs[c.k]; if (!im.complete || !im.naturalWidth) continue;
-      const w = im.naturalWidth * c.size, h = im.naturalHeight * c.size;
+      const base = imgs[c.k]; if (!base.complete || !base.naturalWidth) continue;
+      const w = base.naturalWidth * c.size, h = base.naturalHeight * c.size;
       const x = ((c.x - scroll * c.speed) % (CLOUD_LOOP + w) + CLOUD_LOOP + w) % (CLOUD_LOOP + w) - w;
       if (x > W) continue;
-      ctx.globalAlpha = Math.min(1, c.alpha);
-      if (c.flip) { ctx.save(); ctx.translate(x + w, c.y); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
-      else ctx.drawImage(im, x, c.y, w, h);
+      for (const [si, wgt] of looks) {
+        const im = tinted(c.k, si); if (!im) continue;
+        ctx.globalAlpha = Math.min(1, c.alpha) * SKY[si].clouds * wgt;
+        if (c.flip) { ctx.save(); ctx.translate(x + w, c.y); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
+        else ctx.drawImage(im, x, c.y, w, h);
+      }
     }
     ctx.globalAlpha = 1;
-    for (let i = 0; i < 2; i++) { const [k, y, s] = LAYERS[i]; strip(imgs[k], y, scroll * s); }
+    const layer = (i) => {
+      const [k, y, s] = LAYERS[i];
+      strip(tinted(k, a), y, scroll * s);
+      if (f > 0.001) { ctx.globalAlpha = f; strip(tinted(k, b), y, scroll * s); ctx.globalAlpha = 1; }
+    };
+    layer(0); layer(1);
     for (const p of pipes) drawPipe(p);
-    const [gk, gy, gs] = LAYERS[2]; strip(imgs[gk], gy, scroll * gs);
-    ctx.fillStyle = '#D9873A'; ctx.fillRect(0, gy + 90, W, H); // ground continues below the strip on tall screens
+    layer(2);
+    const gy = LAYERS[2][1];
+    ctx.fillStyle = 'rgb(' + A.ground.map((v, i) => Math.round(v + (B.ground[i] - v) * f)).join(',') + ')';
+    ctx.fillRect(0, gy + 90, W, H); // ground continues below the strip on tall screens
+    if (night > 0.01) { // a soft glow keeps the bird easy to see at night
+      const bg = ctx.createRadialGradient(BIRD_X, bird.y, 4, BIRD_X, bird.y, 34);
+      bg.addColorStop(0, 'rgba(255,240,200,' + (0.45 * night).toFixed(3) + ')'); bg.addColorStop(1, 'rgba(255,240,200,0)');
+      ctx.fillStyle = bg; ctx.fillRect(BIRD_X - 40, bird.y - 40, 80, 80);
+    }
     drawBird();
   }
 
@@ -416,9 +516,9 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   });
   $('playBtn').addEventListener('click', () => { audio(); startRun(); });
   $('againBtn').addEventListener('click', () => { if (performance.now() - deadAt > 900) startRun(); });
-  function syncMute() { $('icOn').hidden = muted; $('icOff').hidden = !muted; $('muteBtn').setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound'); }
   if (window.parent === window) document.body.classList.add('solo');
   $('exitBtn').addEventListener('click', () => { try { window.parent.postMessage({ type: 'game-exit' }, '*'); } catch (e) {} });
+  function syncMute() { $('icOn').hidden = muted; $('icOff').hidden = !muted; $('muteBtn').setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound'); }
   $('muteBtn').addEventListener('click', () => { muted = !muted; store.set('muted', muted); syncMute(); });
   function syncPal() { $('pipeBtn').textContent = 'Posts: ' + PALETTES[palette].name; }
   $('pipeBtn').addEventListener('click', () => {
@@ -427,6 +527,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   });
   if (best > 0) { $('bestLine').hidden = false; $('bestLine').textContent = 'Your best: ' + best; }
   syncMute(); syncPal();
+  if (TEST_START) $('testTag').textContent = 'Test · starts at ' + TEST_START + ' · not saved';
 
   // ---- leaderboard: sending bests, the name, the podium ----
   function submit() {
@@ -446,7 +547,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const mine = cleanName(playerName).toLowerCase();
     const rows = d.top.map((p, i) => '<li' + (p.name.toLowerCase() === mine ? ' class="me"' : '') + '><span class="medal m' + (i + 1) + '">' + (i + 1) + '</span><span class="pname">' + esc(p.name) + '</span><span class="pscore">' + p.score + '</span></li>').join('');
-    const title = d.phase === 'after' ? 'Final top 3' : 'Top 3 right now';
+    const title = d.phase === 'after' ? 'Final top 3' : d.practice ? 'Top 3 so far · practice' : 'Top 3 right now';
     return '<span class="podium-title">' + title + '</span><ol>' + rows + '</ol>';
   }
   function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
@@ -468,14 +569,18 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     if (playerName) $('whoName').textContent = playerName;
     $('nameErr').hidden = true;
   }
-  $('nameForm').addEventListener('submit', (e) => {
-    e.preventDefault();
+  // saving works by tap/click and by Enter, without a form submission (sandboxed pages, such as a claude.ai link, block those)
+  const saveName = (e) => {
+    if (e) e.preventDefault();
     const n = cleanName($('nameInput').value);
     if (n.length < 2) { $('nameErr').hidden = false; return; }
     playerName = n; store.set('name', n);
     $('nameInput').blur(); showWho(); fit();
     submit(); // sends the best this device already has, under the new name
-  });
+  };
+  $('saveName').addEventListener('click', saveName);
+  $('nameForm').addEventListener('submit', saveName);
+  $('nameInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveName(e); });
   $('changeName').addEventListener('click', () => {
     $('nameInput').value = playerName; $('whoLine').hidden = true; $('nameForm').hidden = false;
     $('nameInput').focus({ preventScroll: true });
@@ -486,5 +591,3 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   spawn(W * 0.62); spawn(W * 0.62 + 240);
 })();
 </script>
-
-</body></html>
