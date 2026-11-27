@@ -242,6 +242,10 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   let palette = store.get('palette', 0) % PALETTES.length;
   let best = store.get('best', 0);
   let bestSec = store.get('bestSec', 0); // how long the best run lasted, for the sheet's impossible-score check
+  // the competition starts clean: a best set before it (practice and testing) is dropped on this device once it begins,
+  // so practice runs are never sent as competition scores and every player starts from 0
+  const COMP_START = Date.parse('2026-11-30T08:00:00+01:00');
+  if (Date.now() >= COMP_START && store.get('bestAt', 0) < COMP_START) { best = 0; bestSec = 0; store.set('best', 0); store.set('bestSec', 0); store.set('bestAt', Date.now()); }
   let muted = store.get('muted', false);
 
   // ---- sound (synthesized; starts after the first tap) ----
@@ -361,7 +365,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     if (state !== 'play') return;
     state = 'dead'; deadAt = performance.now(); sfx.hit();
     const isNew = !testRun && score > best;
-    if (isNew) { best = score; bestSec = runT; store.set('best', best); store.set('bestSec', bestSec); if (playerName) submit(); }
+    if (isNew) { best = score; bestSec = runT; store.set('best', best); store.set('bestSec', bestSec); store.set('bestAt', Date.now()); if (playerName) submit(); }
     $('finalScore').textContent = score; $('bestScore').textContent = best;
     $('newBest').hidden = !isNew;
     showWho(); renderBoard();
