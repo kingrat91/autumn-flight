@@ -104,6 +104,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
   -webkit-text-stroke: calc(var(--u) * 1.5) var(--ink); paint-order: stroke fill; transition: opacity .6s ease, transform .6s ease;
 }
 .stagemsg.show { opacity: 1; transform: none; }
+.stagemsg { will-change: opacity, transform; }
 .tap { font-family: var(--font-display); font-size: calc(var(--u) * 20); color: #fff; -webkit-text-stroke: calc(var(--u) * 1.5) var(--ink); paint-order: stroke fill; position: absolute; left: 0; right: 0; top: 60%; text-align: center; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .tap { animation: none; } }
@@ -201,9 +202,16 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     { name: 'Original', cap: ['#BF360C', '#E64A19'], body: ['#F9E5CD', '#FDF5E7'] },
   ];
 
+  // inside the downloaded newsletter the game can't keep anything itself (its frame has no storage there), so the
+  // newsletter hands it what it saved last time (__afSeed) and keeps every change for it (af-store messages)
+  const seed = window.__afSeed || {};
   const store = {
-    get(k, d) { try { const v = localStorage.getItem('af.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('af.' + k, JSON.stringify(v)); } catch (e) {} },
+    get(k, d) { try { const v = localStorage.getItem('af.' + k); if (v !== null) return JSON.parse(v); } catch (e) {} return k in seed ? seed[k] : d; },
+    set(k, v) {
+      seed[k] = v;
+      try { localStorage.setItem('af.' + k, JSON.stringify(v)); } catch (e) {}
+      try { if (window.parent !== window) window.parent.postMessage({ type: 'af-store', k, v }, '*'); } catch (e) {}
+    },
   };
 
   // ---- leaderboard (Google Sheet through the Apps Script web app; see newsletter-games-apps-script.gs) ----
@@ -313,6 +321,13 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     x.globalCompositeOperation = 'source-atop'; x.globalAlpha = s.over[1]; x.fillStyle = s.over[0]; x.fillRect(0, 0, c.width, c.height);
     return (tintCache[key] = c);
   }
+  // build every sky's tinted art (and hand it to the graphics card) right after loading, not mid-run when a level changes
+  const warmSkies = () => {
+    if (!Object.values(imgs).every((im) => im.complete && im.naturalWidth)) { setTimeout(warmSkies, 200); return; }
+    const w = document.createElement('canvas'); w.width = w.height = 2; const wx = w.getContext('2d');
+    for (const k of Object.keys(imgs)) for (let si = 0; si < SKY.length; si++) { const c = tinted(k, si); if (c) wx.drawImage(c, 0, 0, 1, 1); }
+  };
+  setTimeout(warmSkies, 0);
   const STARS = (() => { let z = 11; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; const o = [];
     for (let i = 0; i < 80; i++) o.push({ x: r(), y: r() * 470, s: r() < 0.15 ? 2 : 1.2, a: 0.35 + r() * 0.6, tw: 1.5 + r() * 2.5, ph: r() * 6.3 });
     return o; })();
