@@ -316,16 +316,21 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
     const im = imgs[k]; if (!im.complete || !im.naturalWidth) return null;
     const s = SKY[si]; if (!s.over) return im;
     const key = k + si; if (tintCache[key]) return tintCache[key];
-    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
-    const x = c.getContext('2d'); x.drawImage(im, 0, 0);
-    x.globalCompositeOperation = 'source-atop'; x.globalAlpha = s.over[1]; x.fillStyle = s.over[0]; x.fillRect(0, 0, c.width, c.height);
-    return (tintCache[key] = c);
+    // phones (iPhones above all) can refuse extra canvases when memory is tight; then the art is used untinted,
+    // so the game keeps drawing instead of losing everything but the sky
+    try {
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const x = c.getContext('2d'); if (!x) return (tintCache[key] = im);
+      x.drawImage(im, 0, 0);
+      x.globalCompositeOperation = 'source-atop'; x.globalAlpha = s.over[1]; x.fillStyle = s.over[0]; x.fillRect(0, 0, c.width, c.height);
+      return (tintCache[key] = c);
+    } catch (e) { return (tintCache[key] = im); }
   }
   // build every sky's tinted art (and hand it to the graphics card) right after loading, not mid-run when a level changes
   const warmSkies = () => {
     if (!Object.values(imgs).every((im) => im.complete && im.naturalWidth)) { setTimeout(warmSkies, 200); return; }
-    const w = document.createElement('canvas'); w.width = w.height = 2; const wx = w.getContext('2d');
-    for (const k of Object.keys(imgs)) for (let si = 0; si < SKY.length; si++) { const c = tinted(k, si); if (c) wx.drawImage(c, 0, 0, 1, 1); }
+    const w = document.createElement('canvas'); w.width = w.height = 2; const wx = w.getContext('2d'); if (!wx) return;
+    for (const k of Object.keys(imgs)) for (let si = 0; si < SKY.length; si++) { try { const c = tinted(k, si); if (c) wx.drawImage(c, 0, 0, 1, 1); } catch (e) {} }
   };
   setTimeout(warmSkies, 0);
   const STARS = (() => { let z = 11; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; const o = [];
@@ -484,7 +489,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
       ctx.globalAlpha = 1;
     }
     const looks = f > 0.001 ? [[a, 1 - f], [b, f]] : [[a, 1]];
-    for (const c of CLOUDS) {
+    try { for (const c of CLOUDS) {
       const base = imgs[c.k]; if (!base.complete || !base.naturalWidth) continue;
       const w = base.naturalWidth * c.size, h = base.naturalHeight * c.size;
       const x = ((c.x - scroll * c.speed) % (CLOUD_LOOP + w) + CLOUD_LOOP + w) % (CLOUD_LOOP + w) - w;
@@ -495,12 +500,12 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
         if (c.flip) { ctx.save(); ctx.translate(x + w, c.y); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
         else ctx.drawImage(im, x, c.y, w, h);
       }
-    }
+    } } catch (e) { ctx.restore && ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0); }
     ctx.globalAlpha = 1;
     const layer = (i) => {
       const [k, y, s] = LAYERS[i];
-      strip(tinted(k, a), y, scroll * s);
-      if (f > 0.001) { ctx.globalAlpha = f; strip(tinted(k, b), y, scroll * s); ctx.globalAlpha = 1; }
+      try { strip(tinted(k, a), y, scroll * s); } catch (e) { try { strip(imgs[k], y, scroll * s); } catch (e2) {} }
+      if (f > 0.001) { try { ctx.globalAlpha = f; strip(tinted(k, b), y, scroll * s); } catch (e) {} ctx.globalAlpha = 1; }
     };
     layer(0); layer(1);
     for (const p of pipes) drawPipe(p);
