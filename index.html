@@ -322,6 +322,9 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: 
       const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
       const x = c.getContext('2d'); if (!x) return (tintCache[key] = im);
       x.drawImage(im, 0, 0);
+      // some browsers hand back an empty copy (art not ready yet, or the graphics card dropped it): check the
+      // middle of the copy, and if it came out blank use the original art now and try the copy again later
+      try { if (x.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] === 0 && x.getImageData(c.width >> 1, c.height - 2, 1, 1).data[3] === 0) return im; } catch (e) {}
       x.globalCompositeOperation = 'source-atop'; x.globalAlpha = s.over[1]; x.fillStyle = s.over[0]; x.fillRect(0, 0, c.width, c.height);
       return (tintCache[key] = c);
     } catch (e) { return (tintCache[key] = im); }
